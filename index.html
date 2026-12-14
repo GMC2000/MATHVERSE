@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATHVERSE | عالم الرياضيات الذكي</title>
+  <meta name="description" content="MATHVERSE منصة تعليمية تفاعلية لمشروع الرياضيات - الصف الثالث الثانوي - مسار الهندسة وعلوم الحاسب" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ شاشة التحميل ============ -->
+  <div id="loader">
+    <div class="loader-core">
+      <div class="loader-ring"></div>
+      <div class="loader-ring r2"></div>
+      <div class="loader-sym">∑</div>
+    </div>
+    <div class="loader-logo">MATH<span>VERSE</span></div>
+    <div class="loader-sub">جارٍ تحميل عالم الرياضيات...</div>
+  </div>
+
+  <!-- ============ واجهة التعريف قبل البدء ============ -->
+  <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="تعريف المشروع">
+    <div class="intro-card glass">
+      <div class="intro-top">
+        <div class="intro-brand">
+          <span class="logo-mark">∑</span>
+          <span class="logo-text">MATH<b>VERSE</b></span>
+        </div>
+        <div class="intro-school">
+          <img src="images/school-logo.png" alt="مدارس الفرسان الأهلية" />
+          <span>مدارس الفرسان الأهلية</span>
+        </div>
+      </div>
+
+      <div class="intro-body">
+        <div class="intro-avatar">
+          <img src="images/student.jpg" alt="محمد بن عبدالله بن غازي الحازمي" />
+        </div>
+        <div class="intro-info">
+          <div class="badge-pill"><span class="pulse-dot"></span> مشروع مادة الرياضيات • الصف الثالث الثانوي</div>
+          <h2>أهلاً بكم في <span class="grad-text">عالم الرياضيات الذكي</span></h2>
+          <p class="intro-student">عمل الطالب: <b>محمد بن عبدالله بن غازي الحازمي</b></p>
+          <div class="intro-meta">
+            <span>🎓 الفصل: <b>308</b></span>
+            <span>⚙️ المسار: <b>الهندسة وعلوم الحاسب</b></span>
+            <span>🇸🇦 المملكة العربية السعودية</span>
+          </div>
+          <p class="intro-desc">منصة تعليمية تفاعلية تجمع بين الرياضيات والهندسة والذكاء الاصطناعي والأمن الرقمي عبر مختبرات حية ومجسمات ثلاثية الأبعاد وتحديات ذكية.</p>
+          <button class="btn btn-primary intro-enter" id="enterSite">ابدأ التصفح والدخول للمنصة <span class="arrow">←</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress"><span id="scrollBar"></span></div>
+
+  <!-- ============ شريط التنقل ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <a href="#home" class="logo">
+          <span class="logo-mark">∑</span>
+          <span class="logo-text">MATH<b>VERSE</b></span>
+        </a>
+        <div class="nav-school" title="مدارس الفرسان الأهلية">
+          <img src="images/school-logo.png" alt="مدارس الفرسان الأهلية" />
+        </div>
+      </div>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">الرئيسية</a>
+        <a href="#world">عالم الرياضيات</a>
+        <a href="#lab">المختبر</a>
+        <a href="#geometry">الهندسة 3D</a>
+        <a href="#ai">الذكاء الاصطناعي</a>
+        <a href="#engineering">الرياضيات والهندسة</a>
+        <a href="#crypto">التشفير</a>
+        <a href="#games">التحديات</a>
+        <a href="#quiz">الاختبار</a>
+        <a href="#about">عن المشروع</a>
+      </nav>
+      <div class="nav-tools">
+        <div class="explore-pill" title="الأقسام التي استكشفتها">
+          <svg viewBox="0 0 36 36" class="mini-ring"><circle cx="18" cy="18" r="15" /><circle id="exploreRing" cx="18" cy="18" r="15" /></svg>
+          <span id="exploreTxt">0/10</span>
+        </div>
+        <div class="score-pill" id="scorePill" title="مجموع نقاطك">⭐ <span id="scoreVal">0</span></div>
+        <button class="icon-btn" id="soundBtn" title="المؤثرات الصوتية" aria-label="المؤثرات الصوتية">🔊</button>
+        <button class="icon-btn burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ الرئيسية ============ -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <div class="badge-pill reveal"><span class="pulse-dot"></span> مشروع الرياضيات • الصف الثالث الثانوي • فصل: 308 • مسار الهندسة وعلوم الحاسب</div>
+          <div class="hero-logo reveal">MATH<span>VERSE</span></div>
+          <h1 class="hero-title reveal">الرياضيات <span class="grad-text">تصنع المستقبل</span></h1>
+          <p class="hero-desc reveal">اكتشف كيف تتحول المعادلات الرياضية إلى ابتكارات هندسية وتقنيات ذكية</p>
+          <div class="hero-actions reveal">
+            <a href="#world" class="btn btn-primary">ابدأ رحلتك <span class="arrow">←</span></a>
+            <a href="#lab" class="btn btn-ghost">ادخل المختبر 🧪</a>
+          </div>
+          <div class="typed-line reveal">
+            <span class="muted">معادلة اليوم:</span>
+            <span class="math" id="typedFormula"></span><span class="caret">|</span>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="orb-glow"></div>
+          <div id="hero3d" class="hero3d"></div>
+          <div class="float-chip c1 math">∫ f(x) dx</div>
+          <div class="float-chip c2 math">Δ = b² − 4ac</div>
+          <div class="float-chip c3 math">A·x = b</div>
+          <div class="float-chip c4 math">P(A∩B)</div>
+          <div class="drag-hint">حرّك المؤشر لتفاعل مع المجسم</div>
+        </div>
+      </div>
+
+      <div class="container stats">
+        <a class="stat glass reveal" href="#world"><div class="stat-icon">📚</div><div class="stat-num" data-count="8">0</div><div class="stat-label">أقسام تعليمية</div></a>
+        <a class="stat glass reveal" href="#lab"><div class="stat-icon">⚙️</div><div class="stat-num" data-count="25" data-suffix="+">0</div><div class="stat-label">أداة ونشاط تفاعلي</div></a>
+        <a class="stat glass reveal" href="#geometry"><div class="stat-icon">🧊</div><div class="stat-num" data-count="4">0</div><div class="stat-label">مجسمات ثلاثية الأبعاد</div></a>
+        <a class="stat glass reveal" href="#quiz"><div class="stat-icon">📝</div><div class="stat-num" data-count="10">0</div><div class="stat-label">أسئلة الاختبار النهائي</div></a>
+        <a class="stat glass reveal" href="#games"><div class="stat-icon">⭐</div><div class="stat-num" id="heroScore">0</div><div class="stat-label">نقاطك الحالية</div></a>
+      </div>
+      <a href="#world" class="scroll-cue" aria-label="انتقل للأسفل"><span></span></a>
+    </section>
+
+    <!-- ============ القسم 1: عالم الرياضيات ============ -->
+    <section id="world" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">01</span>
+          <h2>عالم الرياضيات</h2>
+          <p>الرياضيات ليست مجرد أرقام وقوانين، بل هي اللغة التي نصف بها الكون ونبني بها التقنيات.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card glass reveal">
+            <div class="card-icon">🧠</div>
+            <h3>أهمية الرياضيات</h3>
+            <p>تنمّي الرياضيات التفكير المنطقي والقدرة على حل المشكلات، وتعلّمنا كيف نحوّل مشكلة واقعية إلى نموذج يمكن تحليله، ثم نصل إلى حل دقيق ونتحقق منه.</p>
+            <ul class="ticks">
+              <li>التفكير المنطقي والاستدلال</li>
+              <li>النمذجة واتخاذ القرار</li>
+              <li>أساس العلوم والهندسة</li>
+            </ul>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">🏠</div>
+            <h3>الرياضيات في حياتنا اليومية</h3>
+            <p>نستخدم الرياضيات دون أن نشعر: عند حساب نسبة الخصم في المتجر، وتقدير زمن الرحلة، وإدارة المصروف، وقراءة الرسوم البيانية في الأخبار.</p>
+            <ul class="ticks">
+              <li>النسب المئوية والميزانية</li>
+              <li>السرعة والمسافة والزمن</li>
+              <li>قراءة البيانات والإحصاءات</li>
+            </ul>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">💻</div>
+            <h3>الرياضيات والتكنولوجيا</h3>
+            <p>خلف كل تطبيق ذكي معادلات: الخوارزميات تعتمد على المنطق، والرسوميات على المصفوفات، والتشفير على نظرية الأعداد، والذكاء الاصطناعي على الجبر الخطي والاحتمالات والتفاضل.</p>
+            <ul class="ticks">
+              <li>الخوارزميات والبرمجة</li>
+              <li>الرسوميات والألعاب</li>
+              <li>الذكاء الاصطناعي والأمن الرقمي</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- نشاط: الرياضيات في يومك -->
+        <div class="panel glass reveal mt">
+          <div class="panel-head">
+            <h3>🔢 جرّب بنفسك: الرياضيات في يومك</h3>
+            <p class="muted">غيّر القيم وشاهد كيف تُحسب النتائج لحظيًا.</p>
+          </div>
+          <div class="tabs" data-tabs>
+            <div class="tab-bar">
+              <button class="tab-btn active" data-tab="shop">🛍️ التسوق</button>
+              <button class="tab-btn" data-tab="trip">🚗 الرحلة</button>
+              <button class="tab-btn" data-tab="save">💰 الادخار</button>
+            </div>
+            <div class="tab-panel active" data-panel="shop">
+              <div class="grid-2">
+                <div>
+                  <label class="field">سعر المنتج: <b><span id="shopPriceV">500</span> ريال</b>
+                    <input type="range" id="shopPrice" min="50" max="3000" step="10" value="500" /></label>
+                  <label class="field">نسبة الخصم: <b><span id="shopDiscV">25</span>%</b>
+                    <input type="range" id="shopDisc" min="5" max="80" step="5" value="25" /></label>
+                </div>
+                <div class="result-box" id="shopOut"></div>
+              </div>
+            </div>
+            <div class="tab-panel" data-panel="trip">
+              <div class="grid-2">
+                <div>
+                  <label class="field">المسافة: <b><span id="tripDistV">400</span> كم</b>
+                    <input type="range" id="tripDist" min="10" max="1500" step="10" value="400" /></label>
+                  <label class="field">متوسط السرعة: <b><span id="tripSpeedV">100</span> كم/س</b>
+                    <input type="range" id="tripSpeed" min="20" max="140" step="5" value="100" /></label>
+                </div>
+                <div class="result-box" id="tripOut"></div>
+              </div>
+            </div>
+            <div class="tab-panel" data-panel="save">
+              <div class="grid-2">
+                <div>
+                  <label class="field">الهدف (سعر جهاز حاسب مثلًا): <b><span id="saveGoalV">4000</span> ريال</b>
+                    <input type="range" id="saveGoal" min="500" max="15000" step="100" value="4000" /></label>
+                  <label class="field">ما تدّخره شهريًا: <b><span id="saveMonthV">300</span> ريال</b>
+                    <input type="range" id="saveMonth" min="50" max="2000" step="50" value="300" /></label>
+                </div>
+                <div class="result-box" id="saveOut"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- هل تعلم -->
+        <div class="facts reveal mt">
+          <h3 class="sub-title">💡 هل تعلم؟ الرياضيات خلف التقنيات التي تستخدمها</h3>
+          <div class="facts-track">
+            <div class="fact glass"><span class="fact-ico">🛰️</span><h4>نظام GPS</h4><p>يحدد جهازك موقعه بحساب بُعده عن عدة أقمار صناعية اعتمادًا على زمن وصول الإشارة (المسافة = السرعة × الزمن)، ثم يحل معادلات لإيجاد نقطة التقاطع.</p></div>
+            <div class="fact glass"><span class="fact-ico">🖼️</span><h4>ضغط الصور JPEG</h4><p>يعتمد على تحويل رياضي يسمى «تحويل جيب التمام المتقطع» (DCT) يمثّل الصورة بمجموع موجات، ثم يحذف التفاصيل الأقل أهمية للعين.</p></div>
+            <div class="fact glass"><span class="fact-ico">🔍</span><h4>محركات البحث</h4><p>خوارزمية PageRank التي اشتهرت بها Google تقوم على الجبر الخطي، إذ تُرتَّب الصفحات باستخدام مصفوفة الروابط بينها.</p></div>
+            <div class="fact glass"><span class="fact-ico">🔐</span><h4>الاتصال الآمن HTTPS</h4><p>يعتمد على نظرية الأعداد؛ مثل خوارزمية RSA التي تقوم على صعوبة تحليل عدد كبير جدًا إلى عوامله الأولية.</p></div>
+            <div class="fact glass"><span class="fact-ico">🎮</span><h4>ألعاب الفيديو</h4><p>كل حركة أو تدوير لمجسم ثلاثي الأبعاد على الشاشة هي عملية ضرب مصفوفات تُنفَّذ ملايين المرات في الثانية.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ القسم 2: المختبر الرياضي ============ -->
+    <section id="lab" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">02</span>
+          <h2>المختبر الرياضي</h2>
+          <p>آلة حاسبة علمية، حلّال معادلات يعرض الخطوات، ورسوم بيانية تتغير مع كل قيمة.</p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- الآلة الحاسبة -->
+          <div class="panel glass reveal">
+            <div class="panel-head row-between">
+              <h3>🧮 الآلة الحاسبة العلمية</h3>
+              <button class="chip-btn" id="angleMode">DEG</button>
+            </div>
+            <div class="calc">
+              <div class="calc-screen">
+                <input id="calcInput" class="math" type="text" placeholder="0" autocomplete="off" spellcheck="false" />
+                <div id="calcResult" class="calc-result math">= 0</div>
+              </div>
+              <div class="calc-keys" id="calcKeys">
+                <button data-k="sin(" class="fn">sin</button><button data-k="cos(" class="fn">cos</button><button data-k="tan(" class="fn">tan</button><button data-k="(" class="fn">(</button><button data-k=")" class="fn">)</button>
+                <button data-k="sqrt(" class="fn">√</button><button data-k="^" class="fn">xʸ</button><button data-k="ln(" class="fn">ln</button><button data-k="log(" class="fn">log</button><button data-k="π" class="fn">π</button>
+                <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="÷" class="op">÷</button><button data-a="clear" class="danger">C</button>
+                <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="×" class="op">×</button><button data-a="back" class="danger">⌫</button>
+                <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="-" class="op">−</button><button data-a="ans" class="fn">Ans</button>
+                <button data-k="0">0</button><button data-k=".">.</button><button data-k="!" class="fn">n!</button><button data-k="+" class="op">+</button><button data-a="eq" class="eq">=</button>
+              </div>
+              <div class="calc-history">
+                <div class="row-between"><span class="muted small">السجل</span><button class="link-btn" id="clearHistory">مسح</button></div>
+                <ul id="calcHistory"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- حلّال المعادلات -->
+          <div class="panel glass reveal">
+            <div class="panel-head"><h3>🧩 حلّال المعادلات خطوة بخطوة</h3></div>
+            <div class="tabs" data-tabs>
+              <div class="tab-bar">
+                <button class="tab-btn active" data-tab="eq1">معادلة خطية / تربيعية</button>
+                <button class="tab-btn" data-tab="eq2">نظام معادلتين</button>
+              </div>
+              <div class="tab-panel active" data-panel="eq1">
+                <div class="input-row">
+                  <input id="eqInput" class="math input" type="text" value="x^2 - 5x + 6 = 0" spellcheck="false" />
+                  <button class="btn btn-primary sm" id="eqSolve">حل</button>
+                </div>
+                <div class="chips">
+                  <button class="chip" data-eq="2x + 7 = 15">2x + 7 = 15</button>
+                  <button class="chip" data-eq="3(x - 2) = x + 4">3(x − 2) = x + 4</button>
+                  <button class="chip" data-eq="2x^2 - 8x + 6 = 0">2x² − 8x + 6 = 0</button>
+                  <button class="chip" data-eq="x^2 + 4x + 4 = 0">x² + 4x + 4 = 0</button>
+                  <button class="chip" data-eq="x^2 + 2x + 5 = 0">x² + 2x + 5 = 0</button>
+                </div>
+                <p class="hint">اكتب المعادلة بالمتغير x. يمكنك استخدام: + − * / ^ والأقواس. مثال: <span class="math">x^2 = 3x + 10</span></p>
+                <div id="eqSteps" class="steps"></div>
+              </div>
+              <div class="tab-panel" data-panel="eq2">
+                <div class="sys-grid">
+                  <div class="sys-row"><input type="number" id="s_a1" value="2" /><span class="math">x +</span><input type="number" id="s_b1" value="3" /><span class="math">y =</span><input type="number" id="s_c1" value="12" /></div>
+                  <div class="sys-row"><input type="number" id="s_a2" value="1" /><span class="math">x +</span><input type="number" id="s_b2" value="-1" /><span class="math">y =</span><input type="number" id="s_c2" value="1" /></div>
+                </div>
+                <button class="btn btn-primary sm" id="sysSolve">حل بطريقة كرامر (المحددات)</button>
+                <div id="sysSteps" class="steps"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- راسم الدوال -->
+          <div class="panel glass reveal span-2">
+            <div class="panel-head row-between wrap">
+              <h3>📈 مختبر الدوال والرسوم البيانية</h3>
+              <select id="fnFamily" class="select">
+                <option value="linear">الدالة الخطية</option>
+                <option value="quadratic" selected>الدالة التربيعية</option>
+                <option value="cubic">الدالة التكعيبية</option>
+                <option value="exponential">الدالة الأسية</option>
+                <option value="logarithmic">الدالة اللوغاريتمية</option>
+                <option value="sine">الدالة المثلثية (الجيب)</option>
+                <option value="custom">دالة من إدخالك</option>
+              </select>
+            </div>
+            <div class="grapher">
+              <div class="grapher-side">
+                <div class="formula-display math" id="fnFormula"></div>
+                <div id="customWrap" class="hidden">
+                  <label class="field">اكتب الدالة f(x):
+                    <input id="customFn" class="math input" type="text" value="sin(x) * x / 2" spellcheck="false" /></label>
+                  <p class="hint">الدوال المثلثية هنا بالراديان. مثال: <span class="math">x^3 - 3x</span> ، <span class="math">abs(x)</span> ، <span class="math">sqrt(x)</span></p>
+                </div>
+                <div id="fnSliders"></div>
+                <div class="fn-info" id="fnInfo"></div>
+              </div>
+              <div class="chart-box tall"><canvas id="fnChart"></canvas></div>
+            </div>
+          </div>
+
+          <!-- أمثلة محلولة -->
+          <div class="panel glass reveal span-2">
+            <div class="panel-head"><h3>📘 أمثلة محلولة بطريقة مبسطة</h3><p class="muted">اضغط على المثال لعرض خطوات الحل.</p></div>
+            <div class="accordion" id="examples"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ القسم 3: الهندسة ثلاثية الأبعاد ============ -->
+    <section id="geometry" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">03</span>
+          <h2>الهندسة ثلاثية الأبعاد</h2>
+          <p>اختر مجسمًا، غيّر أبعاده، دوّره بالسحب، وشاهد المساحة والحجم يتغيران مباشرة.</p>
+        </div>
+
+        <div class="shape-tabs reveal" id="shapeTabs">
+          <button class="shape-tab active" data-shape="cube"><span>🧊</span>المكعب</button>
+          <button class="shape-tab" data-shape="sphere"><span>🔮</span>الكرة</button>
+          <button class="shape-tab" data-shape="cylinder"><span>🥫</span>الأسطوانة</button>
+          <button class="shape-tab" data-shape="cone"><span>🍦</span>المخروط</button>
+        </div>
+
+        <div class="geo-grid">
+          <div class="panel glass reveal viewport-panel">
+            <div id="geoViewport" class="viewport">
+              <div class="viewport-label" id="geoLabel">المكعب</div>
+              <div class="viewport-tools">
+                <button class="icon-btn" id="zoomIn" title="تكبير">＋</button>
+                <button class="icon-btn" id="zoomOut" title="تصغير">－</button>
+                <button class="icon-btn" id="autoRotate" title="دوران تلقائي">⟳</button>
+                <button class="icon-btn" id="wireToggle" title="الهيكل الشبكي">▦</button>
+                <button class="icon-btn" id="resetView" title="إعادة الضبط">⌂</button>
+              </div>
+              <div class="drag-hint in">🖱️ اسحب لتدوير المجسم</div>
+            </div>
+          </div>
+
+          <div class="panel glass reveal">
+            <h3 id="geoTitle">المكعب</h3>
+            <p class="muted" id="geoDesc"></p>
+            <div id="geoSliders"></div>
+            <div class="geo-results">
+              <div class="geo-res"><span>الحجم V</span><b id="geoV">0</b><small class="math" id="geoVf"></small></div>
+              <div class="geo-res gold"><span>المساحة الكلية S</span><b id="geoS">0</b><small class="math" id="geoSf"></small></div>
+            </div>
+            <div class="geo-extra" id="geoExtra"></div>
+          </div>
+        </div>
+
+        <div class="panel glass reveal mt">
+          <div class="panel-head"><h3>📊 نموذج تفاعلي: كيف يتغير الحجم والمساحة مع البُعد؟</h3>
+            <p class="muted">لاحظ أن الحجم ينمو بشكل تكعيبي بينما تنمو المساحة بشكل تربيعي؛ فمضاعفة نصف قطر الكرة تضاعف مساحتها 4 مرات وحجمها 8 مرات.</p></div>
+          <div class="chart-box"><canvas id="geoChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ القسم 4: الرياضيات والذكاء الاصطناعي ============ -->
+    <section id="ai" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">04</span>
+          <h2>الرياضيات والذكاء الاصطناعي</h2>
+          <p>الذكاء الاصطناعي في جوهره رياضيات: بيانات تُمثَّل بمتجهات ومصفوفات، ونماذج تتعلم بالإحصاء والتفاضل.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card glass reveal mini"><div class="card-icon">➡️</div><h4>المتجهات</h4><p>كل صورة أو كلمة أو مستخدم يمكن تمثيله بمتجه من الأعداد، ويقاس التشابه بين عنصرين بالزاوية بين متجهيهما.</p></div>
+          <div class="card glass reveal mini"><div class="card-icon">🔲</div><h4>المصفوفات</h4><p>الصورة الرقمية مصفوفة من البكسلات، وطبقات الشبكات العصبية تنفّذ عمليات ضرب مصفوفات.</p></div>
+          <div class="card glass reveal mini"><div class="card-icon">🎲</div><h4>الاحتمالات والإحصاء</h4><p>النموذج لا يعطي يقينًا بل احتمالات؛ مثل: «احتمال أن تكون الصورة لقطة 92%».</p></div>
+          <div class="card glass reveal mini"><div class="card-icon">📉</div><h4>التفاضل والتحسين</h4><p>يتعلم النموذج بتقليل الخطأ عبر «الانحدار التدريجي» الذي يستخدم المشتقة لمعرفة اتجاه التحسين.</p></div>
+        </div>
+
+        <div class="panel glass reveal mt">
+          <div class="tabs" data-tabs>
+            <div class="tab-bar scroll">
+              <button class="tab-btn active" data-tab="vec">➡️ المتجهات</button>
+              <button class="tab-btn" data-tab="mat">🔲 المصفوفات كتحويلات</button>
+              <button class="tab-btn" data-tab="prob">🎲 الاحتمالات</button>
+              <button class="tab-btn" data-tab="reg">📉 التعلم الآلي: الانحدار الخطي</button>
+              <button class="tab-btn" data-tab="neuron">🧠 الخلية العصبية</button>
+            </div>
+
+            <div class="tab-panel active" data-panel="vec">
+              <div class="lab-split">
+                <div>
+                  <p>المتجه كمية لها <b>مقدار</b> و<b>اتجاه</b>. غيّر مركبات المتجهين <span class="math c-neon">u</span> و <span class="math c-gold">v</span>:</p>
+                  <div class="slider-grid">
+                    <label class="field">u<sub>x</sub> = <b id="uxV">3</b><input type="range" id="ux" min="-5" max="5" step="1" value="3" /></label>
+                    <label class="field">u<sub>y</sub> = <b id="uyV">1</b><input type="range" id="uy" min="-5" max="5" step="1" value="1" /></label>
+                    <label class="field">v<sub>x</sub> = <b id="vxV">1</b><input type="range" id="vx" min="-5" max="5" step="1" value="1" /></label>
+                    <label class="field">v<sub>y</sub> = <b id="vyV">3</b><input type="range" id="vy" min="-5" max="5" step="1" value="3" /></label>
+                  </div>
+                  <div class="result-box" id="vecOut"></div>
+                  <p class="hint">💡 في أنظمة التوصية ومعالجة اللغات يُستخدم «تشابه جيب التمام» cos θ لقياس مدى تشابه متجهين: كلما اقترب من 1 كان العنصران أكثر تشابهًا.</p>
+                </div>
+                <div class="canvas-box"><canvas id="vecCanvas"></canvas></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="mat">
+              <div class="lab-split">
+                <div>
+                  <p>ضرب المصفوفة <span class="math">2×2</span> في كل نقطة <span class="math">(x, y)</span> يحوّل الشكل كله. هكذا تُدوَّر الصور وتُكبَّر في برامج التصميم والألعاب.</p>
+                  <div class="matrix-input">
+                    <span class="bracket">[</span>
+                    <div class="m-cells">
+                      <input type="number" step="0.1" id="m_a" value="1" /><input type="number" step="0.1" id="m_b" value="0.5" />
+                      <input type="number" step="0.1" id="m_c" value="0" /><input type="number" step="0.1" id="m_d" value="1" />
+                    </div>
+                    <span class="bracket">]</span>
+                  </div>
+                  <div class="chips">
+                    <button class="chip" data-m="1,0,0,1">المحايدة</button>
+                    <button class="chip" data-m="rot45">تدوير 45°</button>
+                    <button class="chip" data-m="rot90">تدوير 90°</button>
+                    <button class="chip" data-m="2,0,0,2">تكبير ×2</button>
+                    <button class="chip" data-m="-1,0,0,1">انعكاس حول محور y</button>
+                    <button class="chip" data-m="1,1,0,1">قص أفقي</button>
+                    <button class="chip" data-m="1,2,0.5,1">محدد = 0</button>
+                  </div>
+                  <div class="result-box" id="matOut"></div>
+                </div>
+                <div class="canvas-box"><canvas id="matCanvas"></canvas></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="prob">
+              <div class="lab-split">
+                <div>
+                  <p><b>قانون الأعداد الكبيرة:</b> كلما زاد عدد التجارب، اقترب التكرار النسبي من الاحتمال النظري. وهذا أساس تدريب النماذج على كميات كبيرة من البيانات.</p>
+                  <label class="field">نوع التجربة
+                    <select id="probMode" class="select">
+                      <option value="one">رمي حجر نرد واحد</option>
+                      <option value="two">مجموع حجري نرد</option>
+                    </select></label>
+                  <div class="btn-row">
+                    <button class="btn btn-ghost sm" data-roll="1">رمية واحدة</button>
+                    <button class="btn btn-ghost sm" data-roll="10">10 رميات</button>
+                    <button class="btn btn-ghost sm" data-roll="100">100 رمية</button>
+                    <button class="btn btn-primary sm" data-roll="1000">1000 رمية</button>
+                    <button class="btn btn-danger sm" id="probReset">تصفير</button>
+                  </div>
+                  <div class="dice-show" id="diceShow">🎲</div>
+                  <div class="result-box" id="probOut"></div>
+                </div>
+                <div class="chart-box"><canvas id="probChart"></canvas></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="reg">
+              <div class="lab-split">
+                <div>
+                  <p>الانحدار الخطي من أبسط نماذج التعلم الآلي: يجد المستقيم <span class="math">ŷ = mx + b</span> الذي يجعل مجموع مربعات الأخطاء أقل ما يمكن (طريقة المربعات الصغرى).</p>
+                  <p class="hint">👆 اضغط على اللوحة لإضافة نقاط بيانات، وسيتعلم النموذج أفضل مستقيم فورًا.</p>
+                  <div class="btn-row">
+                    <button class="btn btn-ghost sm" id="regRandom">بيانات عشوائية</button>
+                    <button class="btn btn-danger sm" id="regClear">مسح النقاط</button>
+                  </div>
+                  <div class="result-box" id="regOut"></div>
+                  <div class="input-row">
+                    <span>تنبّأ عند x =</span><input type="number" id="regX" class="input sm-in" value="5" step="0.5" />
+                    <b id="regPred" class="math c-gold"></b>
+                  </div>
+                </div>
+                <div class="canvas-box"><canvas id="regCanvas" class="clickable"></canvas></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="neuron">
+              <div class="lab-split">
+                <div>
+                  <p>الخلية العصبية الاصطناعية تحسب مجموعًا موزونًا للمدخلات ثم تمرره في دالة تنشيط مثل الدالة السينية (Sigmoid):</p>
+                  <div class="formula-display math">z = w₁x₁ + w₂x₂ + b ، σ(z) = 1 / (1 + e<sup>−z</sup>)</div>
+                  <div class="slider-grid">
+                    <label class="field">x₁ = <b id="nx1V">2</b><input type="range" id="nx1" min="0" max="5" step="0.5" value="2" /></label>
+                    <label class="field">x₂ = <b id="nx2V">1</b><input type="range" id="nx2" min="0" max="5" step="0.5" value="1" /></label>
+                    <label class="field">w₁ = <b id="nw1V">0.8</b><input type="range" id="nw1" min="-2" max="2" step="0.1" value="0.8" /></label>
+                    <label class="field">w₂ = <b id="nw2V">-0.5</b><input type="range" id="nw2" min="-2" max="2" step="0.1" value="-0.5" /></label>
+                    <label class="field">b = <b id="nbV">-0.5</b><input type="range" id="nb" min="-3" max="3" step="0.1" value="-0.5" /></label>
+                  </div>
+                  <div class="result-box" id="neuronOut"></div>
+                </div>
+                <div class="canvas-box neuron-box" id="neuronSvgWrap"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ القسم 5: الرياضيات والهندسة ============ -->
+    <section id="engineering" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">05</span>
+          <h2>الرياضيات والهندسة</h2>
+          <p>من رسم المخطط إلى صب الخرسانة: المهندس يحسب الزوايا والمسافات والأحمال والكميات بالمعادلات.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card glass reveal">
+            <div class="card-icon">🏗️</div><h3>تصميم المباني</h3>
+            <p>يستخدم المهندس المعماري الهندسة لحساب المساحات والزوايا ونِسب الواجهات، ويستخدم المهندس الإنشائي المعادلات لحساب الأحمال وأبعاد الأعمدة والجسور الخرسانية.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">📐</div><h3>المعادلات في الهندسة</h3>
+            <p>حساب الكميات يعتمد على قوانين الحجم والمساحة، وتصميم الأقواس يعتمد على القطوع المكافئة، وتحليل الاهتزازات يعتمد على الدوال المثلثية.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">📏</div><h3>الزوايا والمسافات</h3>
+            <p>بحساب المثلثات يمكن إيجاد ارتفاع مبنى أو عرض نهر دون قياسه مباشرة، وهو مبدأ عمل أجهزة المساحة مثل جهاز «الثيودوليت».</p>
+          </article>
+        </div>
+
+        <div class="panel glass reveal mt">
+          <div class="tabs" data-tabs>
+            <div class="tab-bar scroll">
+              <button class="tab-btn active" data-tab="height">🏢 ارتفاع مبنى</button>
+              <button class="tab-btn" data-tab="dist">📍 المسافة بين نقطتين</button>
+              <button class="tab-btn" data-tab="cosine">🔺 قانون جيوب التمام</button>
+              <button class="tab-btn" data-tab="ramp">♿ ميل المنحدر</button>
+            </div>
+
+            <div class="tab-panel active" data-panel="height">
+              <div class="lab-split">
+                <div>
+                  <p>يقف مهندس على بُعد <span class="math">d</span> من قاعدة مبنى ويقيس <b>زاوية الارتفاع</b> <span class="math">θ</span> إلى قمته. بما أن <span class="math">tan θ = المقابل / المجاور</span>:</p>
+                  <div class="formula-display math">H = d · tan(θ) + h₀</div>
+                  <label class="field">المسافة d: <b><span id="hDV">40</span> م</b><input type="range" id="hD" min="5" max="150" step="1" value="40" /></label>
+                  <label class="field">زاوية الارتفاع θ: <b><span id="hAV">50</span>°</b><input type="range" id="hA" min="5" max="80" step="1" value="50" /></label>
+                  <label class="field">ارتفاع عين المهندس h₀: <b><span id="hEV">1.6</span> م</b><input type="range" id="hE" min="0" max="2" step="0.1" value="1.6" /></label>
+                  <div class="result-box" id="heightOut"></div>
+                </div>
+                <div class="canvas-box"><canvas id="heightCanvas"></canvas></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="dist">
+              <div class="lab-split">
+                <div>
+                  <p>في المخططات الهندسية تُحدد المواقع بإحداثيات. المسافة بين نقطتين مستمدة من نظرية فيثاغورس:</p>
+                  <div class="formula-display math">d = √((x₂ − x₁)² + (y₂ − y₁)²)</div>
+                  <div class="coord-grid">
+                    <label>x₁<input type="number" id="dx1" value="-3" /></label><label>y₁<input type="number" id="dy1" value="-2" /></label>
+                    <label>x₂<input type="number" id="dx2" value="5" /></label><label>y₂<input type="number" id="dy2" value="4" /></label>
+                  </div>
+                  <div class="result-box" id="distOut"></div>
+                </div>
+                <div class="canvas-box"><canvas id="distCanvas"></canvas></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="cosine">
+              <div class="lab-split">
+                <div>
+                  <p>لحساب طول ضلع ثالث في مثلث غير قائم (مثل الجمالونات وأسقف المباني) نستخدم قانون جيوب التمام:</p>
+                  <div class="formula-display math">c² = a² + b² − 2ab·cos(C)</div>
+                  <label class="field">الضلع a: <b><span id="cAV">8</span> م</b><input type="range" id="cA" min="1" max="20" step="0.5" value="8" /></label>
+                  <label class="field">الضلع b: <b><span id="cBV">6</span> م</b><input type="range" id="cB" min="1" max="20" step="0.5" value="6" /></label>
+                  <label class="field">الزاوية المحصورة C: <b><span id="cCV">60</span>°</b><input type="range" id="cC" min="10" max="170" step="1" value="60" /></label>
+                  <div class="result-box" id="cosOut"></div>
+                </div>
+                <div class="canvas-box"><canvas id="cosCanvas"></canvas></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="ramp">
+              <div class="lab-split">
+                <div>
+                  <p>عند تصميم منحدر للكراسي المتحركة أو طريق صاعد يحسب المهندس <b>الميل</b> = الارتفاع ÷ الطول الأفقي، والزاوية بالدالة العكسية <span class="math">tan⁻¹</span>. من النسب الشائعة في أكواد التصميم نسبة 1:12.</p>
+                  <label class="field">الارتفاع الرأسي: <b><span id="rRV">0.5</span> م</b><input type="range" id="rR" min="0.1" max="3" step="0.05" value="0.5" /></label>
+                  <label class="field">الطول الأفقي: <b><span id="rLV">6</span> م</b><input type="range" id="rL" min="1" max="30" step="0.5" value="6" /></label>
+                  <div class="result-box" id="rampOut"></div>
+                </div>
+                <div class="canvas-box"><canvas id="rampCanvas"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-title reveal mt">🌉 أمثلة هندسية واقعية</h3>
+        <div class="grid-4">
+          <div class="card glass reveal mini"><div class="card-icon">🌉</div><h4>الجسور المقوسة</h4><p>كثير من الأقواس تُصمَّم على شكل قطع مكافئ <span class="math">y = −ax² + h</span> لأنه يوزّع الحمل المنتظم على طول القوس بشكل فعّال.</p></div>
+          <div class="card glass reveal mini"><div class="card-icon">🔺</div><h4>الجمالونات المثلثية</h4><p>المثلث هو المضلع الوحيد الذي لا يتغير شكله إذا ثُبّتت أطوال أضلاعه؛ لذلك تُبنى هياكل الأسقف والأبراج من مثلثات.</p></div>
+          <div class="card glass reveal mini"><div class="card-icon">🧱</div><h4>كميات الخرسانة</h4><p>عمود خرساني أسطواني نصف قطره 0.25 م وارتفاعه 3 م يحتاج <span class="math">π(0.25)²(3) ≈ 0.59 م³</span> من الخرسانة.</p></div>
+          <div class="card glass reveal mini"><div class="card-icon">🛣️</div><h4>منحنيات الطرق</h4><p>تُصمَّم منعطفات الطرق بأقواس دائرية، ويُحسب طول القوس بالعلاقة <span class="math">L = rθ</span> حيث θ بالراديان.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ القسم 6: التشفير والأمن الرقمي ============ -->
+    <section id="crypto" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">06</span>
+          <h2>التشفير والأمن الرقمي</h2>
+          <p>كلمات المرور، الرسائل، والمدفوعات الإلكترونية محمية بالرياضيات، وتحديدًا بنظرية الأعداد.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card glass reveal"><div class="card-icon">🔑</div><h3>ما التشفير؟</h3><p>تحويل الرسالة الأصلية إلى نص غير مفهوم باستخدام <b>خوارزمية</b> و<b>مفتاح</b>، بحيث لا يستطيع قراءتها إلا من يملك مفتاح فك التشفير.</p></article>
+          <article class="card glass reveal"><div class="card-icon">🔢</div><h3>الأعداد الأولية</h3><p>العدد الأولي عدد طبيعي أكبر من 1 لا يقبل القسمة إلا على 1 وعلى نفسه، مثل 2، 3، 5، 7، 11. وكل عدد طبيعي أكبر من 1 يمكن كتابته بطريقة وحيدة كحاصل ضرب أعداد أولية.</p></article>
+          <article class="card glass reveal"><div class="card-icon">🛡️</div><h3>لماذا هي آمنة؟</h3><p>ضرب عددين أوليين كبيرين سهل جدًا على الحاسب، لكن تحليل الناتج إلى عامليه الأوليين صعب للغاية عندما يتكوّن من مئات الأرقام. هذه الفكرة أساس خوارزمية RSA.</p></article>
+        </div>
+
+        <div class="panel glass reveal mt">
+          <div class="tabs" data-tabs>
+            <div class="tab-bar scroll">
+              <button class="tab-btn active" data-tab="prime">🔍 فاحص الأعداد الأولية</button>
+              <button class="tab-btn" data-tab="sieve">🧮 غربال إراتوستينس</button>
+              <button class="tab-btn" data-tab="caesar">📜 تشفير قيصر</button>
+              <button class="tab-btn" data-tab="rsa">🔐 RSA مصغّر</button>
+            </div>
+
+            <div class="tab-panel active" data-panel="prime">
+              <div class="grid-2">
+                <div>
+                  <p>أدخل عددًا طبيعيًا لمعرفة هل هو أولي، وتحليله إلى عوامله الأولية.</p>
+                  <div class="input-row">
+                    <input type="number" id="primeIn" class="input" value="360" min="2" />
+                    <button class="btn btn-primary sm" id="primeBtn">افحص</button>
+                  </div>
+                  <div class="chips">
+                    <button class="chip" data-p="97">97</button><button class="chip" data-p="221">221</button><button class="chip" data-p="1001">1001</button><button class="chip" data-p="65537">65537</button><button class="chip" data-p="999999937">999999937</button>
+                  </div>
+                  <p class="hint">طريقة الفحص: نقسم على الأعداد حتى <span class="math">√n</span> فقط؛ لأنه لو كان للعدد عامل أكبر من جذره لكان له عامل مقابل أصغر منه.</p>
+                </div>
+                <div class="result-box" id="primeOut"></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="sieve">
+              <p>خوارزمية يونانية قديمة لإيجاد الأعداد الأولية: نشطب مضاعفات كل عدد أولي بدءًا من 2، وما يبقى دون شطب هو الأعداد الأولية. يكفي الشطب حتى <span class="math">√100 = 10</span>.</p>
+              <div class="btn-row">
+                <button class="btn btn-primary sm" id="sieveStart">▶ تشغيل الغربال</button>
+                <button class="btn btn-ghost sm" id="sieveReset">إعادة</button>
+                <span class="muted" id="sieveStatus"></span>
+              </div>
+              <div class="sieve-grid" id="sieveGrid"></div>
+            </div>
+
+            <div class="tab-panel" data-panel="caesar">
+              <div class="grid-2">
+                <div>
+                  <p>كل حرف يُزاح بعدد ثابت من المواقع (المفتاح k) في الأبجدية. رياضيًا مع ترقيم الحروف: <span class="math">E(x) = (x + k) mod n</span> حيث n عدد الحروف (28 للعربية، 26 للإنجليزية).</p>
+                  <label class="field">النص:
+                    <textarea id="caesarIn" class="input" rows="3">الرياضيات تصنع المستقبل</textarea></label>
+                  <label class="field">المفتاح k = <b id="caesarKV">3</b><input type="range" id="caesarK" min="1" max="27" value="3" /></label>
+                  <div class="btn-row">
+                    <button class="btn btn-primary sm" id="caesarEnc">🔒 تشفير</button>
+                    <button class="btn btn-ghost sm" id="caesarDec">🔓 فك التشفير</button>
+                    <button class="btn btn-danger sm" id="caesarBrute">💥 هجوم القوة الغاشمة</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="result-box"><span class="muted small">الناتج:</span><div id="caesarOut" class="cipher-out"></div></div>
+                  <div class="alpha-map" id="alphaMap"></div>
+                  <div id="bruteOut" class="brute"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="rsa">
+              <div class="grid-2">
+                <div>
+                  <p>نسخة تعليمية مبسطة من RSA بأعداد أولية صغيرة. في الواقع تُستخدم أعداد أولية طول كل منها مئات الأرقام.</p>
+                  <div class="coord-grid">
+                    <label>العدد الأولي p<input type="number" id="rsaP" value="61" /></label>
+                    <label>العدد الأولي q<input type="number" id="rsaQ" value="53" /></label>
+                    <label>الأس العام e<input type="number" id="rsaE" value="17" /></label>
+                    <label>الرسالة m (عدد)<input type="number" id="rsaM" value="65" /></label>
+                  </div>
+                  <button class="btn btn-primary sm" id="rsaBtn">نفّذ التشفير وفك التشفير</button>
+                </div>
+                <div id="rsaOut" class="steps"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ القسم 7: الألعاب والتحديات ============ -->
+    <section id="games" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">07</span>
+          <h2>الألعاب والتحديات</h2>
+          <p>اختبر سرعتك ودقتك، واجمع النقاط، وارتقِ بين المستويات.</p>
+        </div>
+
+        <div class="panel glass reveal game-panel">
+          <div class="game-top">
+            <div class="levels" id="levels">
+              <button class="level active" data-level="easy"><span>🟢</span>سهل<small>10 نقاط</small></button>
+              <button class="level" data-level="medium"><span>🟡</span>متوسط<small>20 نقطة</small></button>
+              <button class="level" data-level="hard"><span>🔴</span>صعب<small>30 نقطة</small></button>
+            </div>
+            <div class="game-stats">
+              <div><small>السؤال</small><b id="gQnum">0/10</b></div>
+              <div><small>نقاط الجولة</small><b id="gScore">0</b></div>
+              <div><small>سلسلة الصحيح</small><b id="gStreak">0 🔥</b></div>
+              <div><small>أفضل نتيجة</small><b id="gBest">0</b></div>
+            </div>
+          </div>
+
+          <div class="game-stage" id="gameStage">
+            <div class="game-intro" id="gameIntro">
+              <div class="big-emoji">🏆</div>
+              <h3>تحدي السرعة الرياضي</h3>
+              <p>10 أسئلة متعددة الخيارات. أجب قبل انتهاء الوقت! تحصل على مكافأة سرعة +5 إذا أجبت في النصف الأول من الوقت.</p>
+              <button class="btn btn-primary" id="gStart">ابدأ التحدي ⚡</button>
+            </div>
+            <div class="game-play hidden" id="gamePlay">
+              <div class="timer"><span id="gTimerBar"></span></div>
+              <div class="g-question" id="gQuestion"></div>
+              <div class="g-options" id="gOptions"></div>
+              <div class="g-feedback" id="gFeedback"></div>
+              <button class="btn btn-ghost sm hidden" id="gNext">السؤال التالي ←</button>
+            </div>
+            <div class="game-end hidden" id="gameEnd"></div>
+          </div>
+        </div>
+
+        <div class="grid-2 mt">
+          <div class="panel glass reveal">
+            <div class="panel-head"><h3>🔮 لغز المربع السحري</h3>
+              <p class="muted">ضع الأعداد من 1 إلى 9 (كل عدد مرة واحدة) بحيث يكون مجموع كل صف وكل عمود وكل قطر = <b class="c-gold">15</b>.</p></div>
+            <div class="magic-wrap">
+              <div class="magic" id="magic"></div>
+              <div class="magic-side">
+                <div class="btn-row col">
+                  <button class="btn btn-primary sm" id="magicCheck">تحقق ✔</button>
+                  <button class="btn btn-ghost sm" id="magicHint">تلميح 💡</button>
+                  <button class="btn btn-danger sm" id="magicReset">مسح</button>
+                </div>
+                <div id="magicMsg" class="small"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel glass reveal">
+            <div class="panel-head"><h3>🎯 خمّن العدد</h3>
+              <p class="muted">اخترتُ عددًا صحيحًا بين 1 و100. هل تستطيع إيجاده في 7 محاولات أو أقل؟</p></div>
+            <div class="input-row">
+              <input type="number" id="guessIn" class="input" min="1" max="100" placeholder="خمّن..." />
+              <button class="btn btn-primary sm" id="guessBtn">خمّن</button>
+              <button class="btn btn-ghost sm" id="guessNew">لعبة جديدة</button>
+            </div>
+            <div class="guess-range"><span id="guessLow">1</span><div class="gr-bar"><span id="guessBar"></span></div><span id="guessHigh">100</span></div>
+            <div id="guessMsg" class="result-box">ابدأ بالتخمين!</div>
+            <p class="hint">💡 السر الرياضي: <b>البحث الثنائي</b>. اختر دائمًا منتصف المدى المتبقي فيتقلص للنصف في كل محاولة، وبما أن <span class="math">2⁷ = 128 ≥ 100</span> فإن 7 محاولات تكفي دائمًا.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ القسم 8: الاختبار النهائي ============ -->
+    <section id="quiz" class="section">
+      <div class="container narrow">
+        <div class="section-head reveal">
+          <span class="section-index">08</span>
+          <h2>الاختبار النهائي</h2>
+          <p>10 أسئلة تغطي موضوعات المنصة. أجب عنها ثم اطّلع على نتيجتك والإجابات الصحيحة.</p>
+        </div>
+
+        <div class="panel glass reveal quiz-panel" id="quizPanel">
+          <div class="quiz-start" id="quizStart">
+            <div class="big-emoji">📝</div>
+            <h3>هل أنت مستعد؟</h3>
+            <p class="muted">التفاضل • اللوغاريتمات • المثلثات • المعادلات • النهايات • الهندسة • المصفوفات • المتجهات • الاحتمالات • التكامل</p>
+            <button class="btn btn-primary" id="quizBegin">ابدأ الاختبار</button>
+          </div>
+          <div class="quiz-body hidden" id="quizBody">
+            <div class="quiz-progress">
+              <div class="row-between"><span id="quizCount">السؤال 1 من 10</span><span id="quizAnswered" class="muted">تمت الإجابة: 0</span></div>
+              <div class="bar"><span id="quizBar"></span></div>
+              <div class="quiz-dots" id="quizDots"></div>
+            </div>
+            <div class="quiz-q" id="quizQ"></div>
+            <div class="quiz-opts" id="quizOpts"></div>
+            <div class="quiz-nav">
+              <button class="btn btn-ghost sm" id="quizPrev">→ السابق</button>
+              <button class="btn btn-ghost sm" id="quizNext">التالي ←</button>
+              <button class="btn btn-primary sm" id="quizSubmit">إنهاء الاختبار وعرض النتيجة</button>
+            </div>
+          </div>
+          <div class="quiz-result hidden" id="quizResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ عن المشروع ============ -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">◆</span>
+          <h2>عن المشروع</h2>
+          <p>بطاقة تعريفية بالمشروع وأهدافه والتقنيات المستخدمة في بنائه.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="project-card glass reveal" id="projectCard">
+            <div class="pc-glow"></div>
+            <div class="pc-logo">MATH<span>VERSE</span></div>
+            <div class="pc-sub">عالم الرياضيات الذكي</div>
+            <div class="pc-media">
+              <div class="pc-avatar">
+                <img src="images/student.jpg" alt="محمد بن عبدالله بن غازي الحازمي" />
+              </div>
+            </div>
+            <div class="pc-rows">
+              <div><span>اسم المشروع</span><b>MATHVERSE – عالم الرياضيات الذكي</b></div>
+              <div><span>عمل الطالب</span><b>محمد بن عبدالله بن غازي الحازمي</b></div>
+              <div><span>المدرسة</span><b>مدارس الفرسان الأهلية</b></div>
+              <div><span>المادة</span><b>الرياضيات</b></div>
+              <div><span>الصف</span><b>الثالث الثانوي</b></div>
+              <div><span>الفصل</span><b>308</b></div>
+              <div><span>المسار</span><b>الهندسة وعلوم الحاسب</b></div>
+            </div>
+            <div class="pc-foot math">f(future) = ∫ learning · dt</div>
+          </div>
+
+          <div class="panel glass reveal">
+            <h4>🎯 أهداف المشروع</h4>
+            <ul class="ticks">
+              <li>إبراز دور الرياضيات بوصفها لغة الهندسة والتقنية والذكاء الاصطناعي.</li>
+              <li>تحويل المفاهيم الرياضية المجردة إلى تجارب تفاعلية ومرئية ملموسة.</li>
+              <li>تنمية مهارات حل المشكلات والتفكير المنطقي والحسابي لدى الطلاب.</li>
+              <li>توفير بيئة تقويم ذاتي عبر التحديات التفاعلية والاختبار النهائي.</li>
+              <li>الربط العملي بين مناهج الصف الثالث الثانوي وتخصصات الهندسة وعلوم الحاسب.</li>
+            </ul>
+
+            <h4 class="mt-s">📚 المحاور العلمية المغطاة</h4>
+            <ul class="ticks">
+              <li><b>التفاضل والنهايات:</b> المشتقات، تحليل الدوال، ومعدل التغير.</li>
+              <li><b>الجبر واللوغاريتمات:</b> المعادلات الخطية والتربيعية وأنظمة كرامر والدوال الأسية.</li>
+              <li><b>الجبر الخطي والاحتمالات:</b> المتجهات، المصفوفات كتحويلات، الانحدار الخطي، والشبكات العصبية.</li>
+              <li><b>الهندسة والأمن الرقمي:</b> المجسمات ثلاثية الأبعاد، حساب المثلثات، الأعداد الأولية، والتشفير.</li>
+            </ul>
+
+            <h4 class="mt-s">🚀 القيمة التعليمية للمنصة</h4>
+            <p class="muted small">صُمّمت منصة MATHVERSE لتكون مرجعاً تفاعلياً يجمع بين الشرح المبسط والتجربة العملية، مما يتيح للمعلم عرض المفاهيم بصرياً داخل الصف، وللطالب استكشافها وتجربتها بنفسه.</p>
+
+            <h4 class="mt-s">🛠️ التقنيات المستخدمة</h4>
+            <div class="chips static">
+              <span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">Three.js</span><span class="chip">Chart.js</span><span class="chip">Canvas API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-mark">∑</span><span class="logo-text">MATH<b>VERSE</b></span></div>
+        <div class="footer-school"><img src="images/school-logo.png" alt="مدارس الفرسان الأهلية" /></div>
+      </div>
+      <p>مشروع مادة الرياضيات • الصف الثالث الثانوي • فصل: 308 • عمل الطالب محمد بن عبدالله بن غازي الحازمي • مدارس الفرسان الأهلية • مسار الهندسة وعلوم الحاسب • المملكة العربية السعودية</p>
+      <p class="muted small">صُمّم بشغف لإثبات أن الرياضيات تصنع المستقبل ✨</p>
+      <a href="#home" class="btn btn-ghost sm">↑ العودة للأعلى</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/lab.js"></script>
+  <script src="js/geometry.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/engineering.js"></script>
+  <script src="js/crypto.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
